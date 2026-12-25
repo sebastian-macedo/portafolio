@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sebastian Macedo</title>
+<meta name="description" content="Ingeniero Informático y de Sistemas en Cusco. Automatización de procesos, análisis de datos e inteligencia artificial.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://sebastian-macedo.github.io/portafolio/">
+<meta property="og:title" content="Sebastian Macedo, Ingeniero Informático y de Sistemas">
+<meta property="og:description" content="Automatización de procesos, análisis de datos e inteligencia artificial. Proyectos, resultados y código.">
+<meta property="og:image" content="https://sebastian-macedo.github.io/portafolio/web/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b5c9e'/><ellipse cx='16' cy='18' rx='12' ry='7' fill='%236ea04a'/><ellipse cx='16' cy='19' rx='8' ry='4.4' fill='%23c9b68c'/><ellipse cx='16' cy='20' rx='4.5' ry='2.4' fill='%236ea04a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a16);--ink:light-dark(#14271f,#e9f1ea);--soft:light-dark(#4d6157,#a9bdb1);--line:light-dark(#d5dfd8,#2b3d34);--red:light-dark(#b43c25,#f08a6e);--sky:#1b5c9e;--green:#245a34;--track:light-dark(#e6eee8,#22342b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6.4vw,76px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.8vw,46px);font-weight:750;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid #ffd45c;outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.top{background:var(--sky);color:#fff;padding-block:18px clamp(18px,3vw,36px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:16px;margin-bottom:clamp(26px,5vw,60px)}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+.top .who{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.top p{font-size:clamp(17px,1.7vw,21px);line-height:1.4}
+.scene{position:relative;height:clamp(300px,50vh,520px);background:var(--sky)}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#corte{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.foco{outline:4px solid #ffd45c;outline-offset:-4px}
+.note{background:var(--green);color:#fff;padding-block:18px}
+.note .in{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between}
+.note label{display:flex;gap:14px;align-items:center;white-space:nowrap}
+#ruido{accent-color:#ffd45c;width:180px;height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,6vw,88px);align-items:center}
+.txt{display:grid;gap:18px;justify-items:start}
+.go{font-weight:650;padding-block:10px}
+.dark{background:var(--green);color:#fff}
+.rule{border-top:1px solid var(--line)}
+.names{display:grid;gap:12px}
+.names div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:16px}
+.names s{text-decoration:none;color:var(--soft)}
+.names b{font-weight:650}
+.names .no b{color:var(--red)}
+small{font-size:14px;color:var(--soft)}
+.dark small{color:#d3e4d6}
+.bars{display:grid;gap:20px}
+.bars p{display:flex;justify-content:space-between;font-weight:650;margin-bottom:6px;max-width:none}
+.bars i{display:block;height:22px;background:var(--track);border-radius:3px;overflow:hidden}
+.bars u{display:block;height:100%;background:light-dark(#1b5c9e,#6fb0e8)}
+.bars .best u{background:var(--red)}
+.dark .bars i{background:#ffffff26}.dark .bars u{background:#ffd45c}.dark .bars .old u{background:#9cc2a5}
+.steps{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.steps li{background:#ffffff1c;border-radius:6px;padding:10px 16px}
+figure{margin:32px 0 0;display:grid;gap:12px}
+figure div{overflow-x:auto}figure img{width:100%;border-radius:6px}
+.list{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,88px)}
+.list li{border-top:1px solid var(--line);padding-block:20px;display:grid;gap:6px;align-content:start}
+.list p{color:var(--soft)}
+.end{background:#b43c25;color:#fff}
+.end .in{display:grid;gap:28px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{background:#fff;color:#7c2413;font-weight:700;text-decoration:none;border-radius:6px;padding:13px 22px}
+.links a:hover{background:#ffe9e2}
+@media(max-width:760px){figure img{width:820px;max-width:none}.top .who,.two,.list{grid-template-columns:minmax(0,1fr)}.note label{white-space:normal}.names div{padding:12px;font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top" style="padding-inline:max(5vw,18px)"><div class="in">
+  <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#codigo">Código</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav>
+  <div class="who">
+    <h1>Sebastian Macedo</h1>
+    <p>Ingeniero Informático y de Sistemas en Cusco. Automatizo procesos, analizo datos y entreno modelos de inteligencia artificial.</p>
+  </div>
+</div></header>
+
+<div class="scene">
+  <canvas id="paisaje" role="img" aria-label="Paisaje ilustrado de los andenes circulares de Moray, en Cusco. Una parte tiene píxeles dañados y la otra está limpia."></canvas>
+  <input id="corte" type="range" min="0" max="100" value="62" aria-label="Porcentaje de la imagen que se muestra limpia">
+</div>
+<div class="note" style="padding-inline:max(5vw,18px)"><div class="in">
+  <p><b>Arrastra sobre el paisaje.</b> A la derecha tiene ruido; a la izquierda lo limpia un filtro que programé en la maestría y que corre ahora mismo en tu navegador.</p>
+  <label for="ruido">Ruido <input id="ruido" type="range" min="2" max="40" value="20"> <output id="valor" for="ruido">20 %</output></label>
+</div></div>
+
+<main>
+<section class="band" id="proyectos"><div class="in two">
+  <div class="txt">
+    <h2>Documentos que se escriben solos</h2>
+    <p>En una entidad microfinanciera construí cinco aplicaciones en Python que leen hojas de Excel y generan los documentos de Word, uno por persona y numerados.</p>
+    <p>Lo difícil son los nombres mal escritos. El programa reconoce a la persona cuando está seguro y pide revisión cuando no. Lo respaldan 134 comprobaciones automáticas.</p>
+    <a class="go" href="https://github.com/sebastian-macedo/portafolio/blob/main/proyectos/automatizacion-laboral.md">Ver la automatización laboral</a>
+  </div>
+  <div class="names">
+    <div><s>Prueba Demo Ana Lucía</s><span aria-hidden="true">→</span><b>Ana Lucia Prueba Demo</b></div>
+    <div><s>BRUNO EJENPLO FICTICIO</s><span aria-hidden="true">→</span><b>Bruno Ejemplo Ficticio</b></div>
+    <div class="no"><s>Persona Que No Existe</s><span aria-hidden="true">→</span><b>Revisar a mano</b></div>
+    <small>Ejemplo con nombres inventados, tomado del código de demostración.</small>
+  </div>
+</div></section>
+
+<section class="band rule"><div class="in two">
+  <div class="txt">
+    <h2>Notas analizadas como partidas de ajedrez</h2>
+    <p>Mi tesis aplicó ELO, Glicko-2 y TrueSkill, los sistemas que ordenan jugadores, para detectar estudiantes con bajo rendimiento en la UNSAAC. Cada curso funciona como un torneo.</p>
+    <p>Trabajé con 413.791 registros de 25.162 estudiantes. Los tres sistemas coincidieron en señalar a 841.</p>
+    <a class="go" href="https://github.com/sebastian-macedo/portafolio/blob/main/proyectos/tesis-ranking-academico.md">Ver la tesis y sus límites</a>
+  </div>
+  <div class="bars">
+    <div class="best"><p><span>Glicko-2</span><span>0,82</span></p><i><u style="width:82.13%"></u></i></div>
+    <div><p><span>TrueSkill</span><span>0,81</span></p><i><u style="width:80.78%"></u></i></div>
+    <div><p><span>ELO</span><span>0,80</span></p><i><u style="width:79.7%"></u></i></div>
+    <small>Correlación de Pearson con el promedio acumulado. Mide coherencia con las notas, no predicción.</small>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in two">
+  <div class="txt">
+    <h2>Cuentos en video hechos con IA</h2>
+    <p>Un solo comando convierte un guion en un video narrado e ilustrado. Casi todo corre en mi propia PC, con una tarjeta de 12 GB.</p>
+    <ol class="steps"><li>Guion</li><li>Ilustraciones</li><li>Animación</li><li>Voz</li><li>Montaje</li></ol>
+    <a class="go" href="https://github.com/sebastian-macedo/portafolio/blob/main/proyectos/software-e-ingenieria.md#cuentos-en-video-con-ia-generativa">Ver cómo funciona</a>
+  </div>
+  <div class="bars">
+    <div class="old"><p><span>Antes</span><span>265 s por clip</span></p><i><u style="width:100%"></u></i></div>
+    <div><p><span>Con un modelo de 4 pasos</span><span>72 s por clip</span></p><i><u style="width:27.2%"></u></i></div>
+    <small>Tiempo de animación por clip, medido en la misma PC.</small>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="txt">
+    <h2>El mismo filtro, en una fotografía</h2>
+    <p>Con 30 % de los píxeles dañados, mi implementación supera por 4 dB al mejor filtro de mediana de OpenCV. También clasifiqué variedades de papa nativa y personajes animados con redes neuronales.</p>
+  </div>
+  <figure><div tabindex="0" role="group" aria-label="Comparación de filtros"><img src="codigo/filtro-mediana-adaptativo/comparacion.png" width="1260" height="360" alt="Cuatro versiones de un retrato: original, con ruido, filtrado con OpenCV a 25,2 decibelios y con el filtro propio a 29,3 decibelios"></div>
+  <small>Retrato de Grace Hopper, dominio público. Más decibelios significa más parecido al original.</small></figure>
+  <a class="go" style="display:inline-block;margin-top:16px" href="https://github.com/sebastian-macedo/portafolio/blob/main/proyectos/vision-artificial.md">Ver los proyectos de visión artificial</a>
+</div></section>
+
+<section class="band rule"><div class="in">
+  <h2>Más proyectos</h2>
+  <ul class="list">
+    <li><h3>Riesgo de endeudamiento</h3><p>Tres modelos sobre datos muy desbalanceados, con AUC de 0,74.</p></li>
+    <li><h3>Anomalías en cardiotocografías</h3><p>2.126 exámenes, dos detectores y cuatro algoritmos de agrupamiento.</p></li>
+    <li><h3>Etiquetado gramatical</h3><p>Un modelo de Márkov escrito desde cero que pasó de 7,8 % a 73,2 % de aciertos.</p></li>
+    <li><h3>Mapas turísticos de Cusco y Perú</h3><p>Ríos extraídos de OpenStreetMap, para web e impresión en gran formato.</p></li>
+    <li><h3>Admisión de posgrado</h3><p>Plataforma web con Angular y Spring Boot para la UNSAAC.</p></li>
+    <li><h3>Reportes en Power BI</h3><p>Modelo estrella con diez dimensiones y más de 30 medidas DAX.</p></li>
+  </ul>
+  <a class="go" style="display:inline-block" href="https://github.com/sebastian-macedo/portafolio#todos-los-proyectos">Ver todos los proyectos</a>
+</div></section>
+
+<section class="band rule" id="codigo"><div class="in">
+  <h2>Código que puedes ejecutar</h2>
+  <ul class="list">
+    <li><h3><a href="https://github.com/sebastian-macedo/portafolio/tree/main/codigo/filtro-mediana-adaptativo">Filtro de mediana adaptativo</a></h3><p>Elimina ruido de imágenes con NumPy.</p></li>
+    <li><h3><a href="https://github.com/sebastian-macedo/portafolio/tree/main/codigo/ranking-academico">Ranking académico</a></h3><p>ELO, Glicko-2 y TrueSkill, comprobados con valores publicados.</p></li>
+    <li><h3><a href="https://github.com/sebastian-macedo/portafolio/tree/main/codigo/generador-documentos">Generador de documentos</a></h3><p>De una lista con erratas a documentos de Word.</p></li>
+    <li><h3><a href="https://github.com/sebastian-macedo/portafolio/tree/main/codigo/planificacion-rover">Planificación de un rover</a></h3><p>Modelos en PDDL y búsqueda del plan más corto.</p></li>
+  </ul>
+</div></section>
+
+<section class="band rule" id="formacion"><div class="in two" style="align-items:start">
+  <div class="txt">
+    <h2>Formación</h2>
+    <p><b>Maestría en Inteligencia Artificial</b><br>Escuela de Posgrado Newman, en curso</p>
+    <p><b>Ingeniero Informático y de Sistemas</b><br>Universidad Nacional de San Antonio Abad del Cusco, 2026</p>
+    <a class="go" href="https://github.com/sebastian-macedo/portafolio/blob/main/formacion.md">Ver cursos y certificaciones</a>
+    <a class="go" href="https://github.com/sebastian-macedo/portafolio/blob/main/lecturas.md">Ver lecturas recomendadas</a>
+  </div>
+  <div class="txt">
+    <h2>Herramientas</h2>
+    <p><b>Datos</b><br>Python, pandas, SQL Server, Power BI, Excel y VBA</p>
+    <p><b>Inteligencia artificial</b><br>scikit-learn, TensorFlow, PyTorch, OpenCV</p>
+    <p><b>Web</b><br>Angular, Spring Boot, TypeScript, Java, C#</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band end" id="contacto"><div class="in">
+  <h2>¿Tienes un proceso manual o datos por ordenar?</h2>
+  <p>Escríbeme por LinkedIn.</p>
+  <div class="links"><a href="https://www.linkedin.com/in/sebastian-israel-macedo-gheiler">LinkedIn</a><a href="https://github.com/sebastian-macedo">GitHub</a></div>
+</div></footer>
+
+<script>
+/* filtro:inicio */
+// Mismo algoritmo que codigo/filtro-mediana-adaptativo/amf.py, para imágenes RGBA.
+function amf(px, W, H, wMax = 7) {
+  const out = new Uint8ClampedArray(px), espejo = (i, n) => i < 0 ? -i : i >= n ? 2 * n - 2 - i : i;
+  const ventanas = [];
+  for (let w = 3; w <= wMax; w += 2) ventanas.push([w >> 1, new Uint8Array(w * w)]);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) {
+    const p = (y * W + x) * 4 + c, v = px[p];
+    let med = v, listo = false;
+    for (const [r, buf] of ventanas) {
+      let n = 0;
+      for (let dy = -r; dy <= r; dy++) {
+        const fila = espejo(y + dy, H) * W;
+        for (let dx = -r; dx <= r; dx++) buf[n++] = px[(fila + espejo(x + dx, W)) * 4 + c];
+      }
+      buf.sort();
+      med = buf[n >> 1];
+      if (med > buf[0] && med < buf[n - 1]) {
+        out[p] = v <= buf[0] || v >= buf[n - 1] ? med : v;
+        listo = true;
+        break;
+      }
+    }
+    if (!listo) out[p] = med;
+  }
+  return out;
+}
+/* filtro:fin */
+{
+const $ = id => document.getElementById(id), lienzo = $('paisaje'), corte = $('corte'), ruido = $('ruido');
+const ctx = lienzo.getContext('2d', { willReadFrequently: true });
+let W, H, sucia, limpia;
+
+function pintar() {
+  const caja = lienzo.getBoundingClientRect(), s = caja.width < 700 ? 3 : 4;
+  W = lienzo.width = Math.max(60, Math.round(caja.width / s));
+  H = lienzo.height = Math.max(60, Math.round(caja.height / s));
+  const forma = (color, f) => { ctx.fillStyle = color; ctx.beginPath(); f(); ctx.fill(); };
+  const elipse = (color, x, y, a, b) => forma(color, () => ctx.ellipse(x, y, a, b, 0, 0, 7));
+  const cerro = (color, base, pts) => forma(color, () => { ctx.moveTo(-5, H + 5); ctx.lineTo(-5, base * H); pts.forEach(([a, b, c, d]) => ctx.quadraticCurveTo(a * W, b * H, c * W, d * H)); ctx.lineTo(W + 5, H + 5); });
+  const cielo = ctx.createLinearGradient(0, 0, 0, H * .62);
+  cielo.addColorStop(0, '#1b5c9e'); cielo.addColorStop(1, '#b9deea');
+  ctx.fillStyle = cielo; ctx.fillRect(0, 0, W, H);
+  elipse('#f7e6a6', W * .16, H * .2, H * .075, H * .075);
+  for (const [x, y, k] of [[.38, .16, 1], [.86, .13, .8]]) { elipse('#e4f1f4', W * x, H * y, H * .13 * k, H * .03 * k); elipse('#f1f8f8', W * x + H * .03, H * y - H * .02 * k, H * .07 * k, H * .035 * k); }
+  // Nevado: ladera con luz desde la izquierda y plano de sombra.
+  const nx = W * .66, ny = H * .1, an = Math.max(H * .8, W * .2);
+  forma('#6f93ab', () => { ctx.moveTo(nx - an, H * .62); ctx.lineTo(nx - an * .42, H * .33); ctx.lineTo(nx - an * .3, H * .36); ctx.lineTo(nx, ny); ctx.lineTo(nx + an * .28, H * .3); ctx.lineTo(nx + an * .42, H * .27); ctx.lineTo(nx + an, H * .62); });
+  forma('#eef5f6', () => { ctx.moveTo(nx, ny); ctx.lineTo(nx - an * .3, H * .36); ctx.lineTo(nx - an * .2, H * .35); ctx.lineTo(nx - an * .13, H * .42); ctx.lineTo(nx - an * .04, H * .34); ctx.lineTo(nx + an * .05, H * .4); });
+  forma('#b7cfdb', () => { ctx.moveTo(nx, ny); ctx.lineTo(nx + an * .05, H * .4); ctx.lineTo(nx + an * .14, H * .33); ctx.lineTo(nx + an * .24, H * .38); ctx.lineTo(nx + an * .28, H * .3); });
+  cerro('#5f8f8a', .5, [[.12, .36, .3, .47], [.5, .58, .72, .46], [.88, .38, 1.02, .5]]);
+  cerro('#57864f', .58, [[.2, .46, .42, .56], [.62, .64, .8, .54], [.92, .48, 1.02, .58]]);
+  cerro('#c0a558', .64, [[.3, .52, .55, .6], [.8, .66, 1.02, .6]]);
+  // Moray: andenes circulares. Muro de piedra al fondo y pasto en cada nivel.
+  const mx = W * .47, R = Math.max(W * .37, H * .62);
+  for (let i = 0; i < 8; i++) {
+    const a = R * (1 - i * .118), b = Math.min(a * .34, H * .26 * (1 - i * .118)), y = H * (.795 + i * .008);
+    elipse(i % 2 ? '#8b7a5a' : '#9a8866', mx, y - H * .012, a, b);
+    elipse(['#7bab4e', '#6c9c45'][i % 2], mx, y + H * .012, a * .985, b * .95);
+    if (i < 7) elipse('#5a8a3c', mx + a * .05, y + H * .02, a * .93, b * .9);
+  }
+  // Llama en primer plano, con sombra.
+  const u = Math.max(1, Math.round(H / 62)), lx = Math.round(W * (W < 200 ? .74 : .86)), ly = Math.round(H * .8), caja2 = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(lx + x * u, ly + y * u, w * u, h * u); };
+  elipse('#8f7a3c', lx + 7 * u, ly + 9.5 * u, 9 * u, 1.4 * u);
+  caja2('#d9c6a2', 1, 4, 2, 5); caja2('#d9c6a2', 9, 4, 2, 5); caja2('#f3e8d2', 3, 4, 2, 5); caja2('#f3e8d2', 11, 4, 2, 5);
+  caja2('#f3e8d2', 0, -1, 13, 6); caja2('#d9c6a2', 0, 3, 13, 2); caja2('#b43c25', 4, -1, 5, 4); caja2('#ecc04a', 4, 1, 5, 1);
+  caja2('#f3e8d2', 10, -8, 3, 8); caja2('#f3e8d2', 10, -10, 6, 3); caja2('#d9c6a2', 10, -12, 1, 2); caja2('#d9c6a2', 12, -12, 1, 2); caja2('#33291c', 13, -9, 1, 1);
+  const base = ctx.getImageData(0, 0, W, H).data;
+  // Sal y pimienta con semilla fija, para que el ruido no salte al mover el control.
+  let g = 7; const azar = () => (g = g * 48271 % 2147483647) / 2147483647, p = ruido.value / 100;
+  sucia = new Uint8ClampedArray(base);
+  for (let i = 0; i < W * H; i++) { const q = azar(); if (q < p) sucia.fill(q < p / 2 ? 255 : 0, i * 4, i * 4 + 3); }
+  limpia = amf(sucia, W, H);
+  mezclar();
+}
+function mezclar() {
+  const x = Math.round(corte.value / 100 * W);
+  ctx.putImageData(new ImageData(sucia, W, H), 0, 0);
+  if (x > 0) ctx.putImageData(new ImageData(limpia, W, H), 0, 0, 0, 0, x, H);
+  ctx.fillStyle = '#ffd45c'; ctx.fillRect(x - 1, 0, 1, H);
+}
+let turno = 0;
+const pedir = f => { cancelAnimationFrame(turno); turno = requestAnimationFrame(f); };
+corte.addEventListener('input', () => pedir(mezclar));
+corte.addEventListener('focus', () => lienzo.classList.toggle('foco', corte.matches(':focus-visible')));
+corte.addEventListener('blur', () => lienzo.classList.remove('foco'));
+ruido.addEventListener('input', () => { $('valor').textContent = ruido.value + ' %'; pedir(pintar); });
+const medida = new ResizeObserver(() => pedir(pintar));
+medida.observe(lienzo);
+}
+</script>
+</body>
+</html>
