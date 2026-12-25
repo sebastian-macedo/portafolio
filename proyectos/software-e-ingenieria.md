@@ -44,7 +44,9 @@ Desarrollo full stack para la Escuela de Posgrado de la UNSAAC: registro de post
 
 ## Gestión de un colegio profesional (2024)
 
-Proyecto del curso de Desarrollo de Software II. API REST en C# con ASP.NET y base de datos en SQL Server para manejar miembros, pagos, documentos, certificaciones y renovaciones. Tiene 6 tablas, 30 procedimientos almacenados y 30 rutas.
+Proyecto del curso de Desarrollo de Software II. API REST en C# con ASP.NET y base de datos en SQL Server para manejar miembros, pagos, documentos, certificaciones y renovaciones. Tiene 6 tablas, 32 procedimientos almacenados y 31 rutas.
+
+En diciembre de 2026 agregué inicio de sesión, roles, validación y pruebas. [Código](https://github.com/sebastian-macedo/backendColegioProfesional).
 
 `C#` `ASP.NET` `SQL Server`
 
@@ -66,11 +68,11 @@ Gestión de productos y ventas para una red de tiendas, con clases de datos, exc
 
 ## Multiplicación de matrices en paralelo
 
-Proyecto en grupo del curso de Programación Paralela, en C++ con OpenMP. [Repositorio](https://github.com/sebastian-macedo/GrupoParalela).
+Proyecto en grupo del curso de Programación Paralela, en C++ con OpenMP. En 2026 lo amplié para comparar dos órdenes de bucles con distintos números de hilos: con matrices de 1024 × 1024, el tiempo baja de 1,46 s a 0,09 s. [Código y mediciones](https://github.com/sebastian-macedo/GrupoParalela).
 
 ## Simulación de un proceso de producción
 
-Proyecto del curso de Modelado y Simulación, con ProModel. [Repositorio](https://github.com/sebastian-macedo/ProyectoDeProduccionModelado).
+Nació como proyecto en grupo del curso de Modelado y Simulación. En 2026 agregué un simulador propio de eventos discretos en Python, comprobado contra la teoría de colas, y un ejemplo con una embotelladora ficticia que encuentra la estación que limita la producción. [Código](https://github.com/sebastian-macedo/ProyectoDeProduccionModelado).
 
 ## Otros trabajos universitarios
 

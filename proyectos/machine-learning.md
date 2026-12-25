@@ -74,7 +74,7 @@ Prototipo para sugerir a qué área enviar un expediente según su asunto, pensa
 
 Cinco proyectos de *Machine Learning with Python*:
 
-- **Piedra, papel o tijera:** predice la jugada del rival con Random Forest y patrones. [Código](https://github.com/sebastian-macedo/boilerplate-rock-paper-scissors)
+- **Piedra, papel o tijera:** 14 modelos de Márkov compiten por predecir la jugada del rival. Superó el 60 % exigido por freeCodeCamp contra los cuatro rivales en todas las partidas medidas. [Código](https://github.com/sebastian-macedo/boilerplate-rock-paper-scissors)
 - **Clasificador de SMS no deseados:** 97,3 % de exactitud en validación.
 - **Costos de salud:** regresión con un error medio de 2.062 dólares; el reto pedía menos de 3.500.
 - **Gatos y perros:** CNN con 66 % de exactitud; el reto pedía 63 %.
